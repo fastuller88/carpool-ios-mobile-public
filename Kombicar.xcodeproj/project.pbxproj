@@ -15,7 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		575611D5206D1DC600F1548C /* Vayallevando.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vayallevando.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		575611D5206D1DC600F1548C /* Kombicar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Kombicar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		575611D8206D1DC600F1548C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		575611DA206D1DC600F1548C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		575611DD206D1DC600F1548C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -40,7 +40,7 @@
 		575611CC206D1DC600F1548C = {
 			isa = PBXGroup;
 			children = (
-				575611D7206D1DC600F1548C /* Vayallevando */,
+				575611D7206D1DC600F1548C /* Kombicar */,
 				575611D6206D1DC600F1548C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,12 +48,12 @@
 		575611D6206D1DC600F1548C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				575611D5206D1DC600F1548C /* Vayallevando.app */,
+				575611D5206D1DC600F1548C /* Kombicar.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		575611D7206D1DC600F1548C /* Vayallevando */ = {
+		575611D7206D1DC600F1548C /* Kombicar */ = {
 			isa = PBXGroup;
 			children = (
 				575611D8206D1DC600F1548C /* AppDelegate.swift */,
@@ -63,16 +63,16 @@
 				575611E1206D1DC600F1548C /* LaunchScreen.storyboard */,
 				575611E4206D1DC600F1548C /* Info.plist */,
 			);
-			path = Vayallevando;
+			path = Kombicar;
 			sourceTree = "<group>";
 			usesTabs = 0;
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		575611D4206D1DC600F1548C /* Vayallevando */ = {
+		575611D4206D1DC600F1548C /* Kombicar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 575611E7206D1DC600F1548C /* Build configuration list for PBXNativeTarget "Vayallevando" */;
+			buildConfigurationList = 575611E7206D1DC600F1548C /* Build configuration list for PBXNativeTarget "Kombicar" */;
 			buildPhases = (
 				575611D1206D1DC600F1548C /* Sources */,
 				575611D2206D1DC600F1548C /* Frameworks */,
@@ -82,9 +82,9 @@
 			);
 			dependencies = (
 			);
-			name = Vayallevando;
+			name = Kombicar;
 			productName = MiTierra;
-			productReference = 575611D5206D1DC600F1548C /* Vayallevando.app */;
+			productReference = 575611D5206D1DC600F1548C /* Kombicar.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -95,7 +95,7 @@
 			attributes = {
 				LastSwiftUpdateCheck = 0920;
 				LastUpgradeCheck = 1200;
-				ORGANIZATIONNAME = "Vaya Llevando";
+				ORGANIZATIONNAME = Kombicar;
 				TargetAttributes = {
 					575611D4206D1DC600F1548C = {
 						CreatedOnToolsVersion = 9.2;
@@ -103,7 +103,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 575611D0206D1DC600F1548C /* Build configuration list for PBXProject "Vayallevando" */;
+			buildConfigurationList = 575611D0206D1DC600F1548C /* Build configuration list for PBXProject "Kombicar" */;
 			compatibilityVersion = "Xcode 11.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -117,7 +117,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				575611D4206D1DC600F1548C /* Vayallevando */,
+				575611D4206D1DC600F1548C /* Kombicar */,
 			);
 		};
 /* End PBXProject section */
@@ -292,21 +292,21 @@
 		575611E8206D1DC600F1548C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1.0.0;
-				DEVELOPMENT_TEAM = 8767PMXT5N;
-				INFOPLIST_FILE = Vayallevando/Info.plist;
+				DEVELOPMENT_TEAM = B46Y4CAX49;
+				INFOPLIST_FILE = kombicar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.vayallevando.Vayallevando;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kombicar.kombicar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "e82e985b-3daf-486e-9dcf-8a242217e7b1";
-				PROVISIONING_PROFILE_SPECIFIER = "GD-VLL-001";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -315,21 +315,21 @@
 		575611E9206D1DC600F1548C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1.0.0;
-				DEVELOPMENT_TEAM = 8767PMXT5N;
-				INFOPLIST_FILE = Vayallevando/Info.plist;
+				DEVELOPMENT_TEAM = B46Y4CAX49;
+				INFOPLIST_FILE = kombicar/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.vayallevando.Vayallevando;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kombicar.kombicar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "e82e985b-3daf-486e-9dcf-8a242217e7b1";
-				PROVISIONING_PROFILE_SPECIFIER = "GD-VLL-001";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -338,7 +338,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		575611D0206D1DC600F1548C /* Build configuration list for PBXProject "Vayallevando" */ = {
+		575611D0206D1DC600F1548C /* Build configuration list for PBXProject "Kombicar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				575611E5206D1DC600F1548C /* Debug */,
@@ -347,7 +347,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		575611E7206D1DC600F1548C /* Build configuration list for PBXNativeTarget "Vayallevando" */ = {
+		575611E7206D1DC600F1548C /* Build configuration list for PBXNativeTarget "Kombicar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				575611E8206D1DC600F1548C /* Debug */,

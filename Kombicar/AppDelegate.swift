@@ -1,9 +1,9 @@
 //
 //  ViewController.swift
-//  Vaya Llevando
+//  Kombicar
 //
 //
-//  Software Propiedad de Vayallevando
+//  Software Propiedad de Kombicar
 //
 
 import UIKit
