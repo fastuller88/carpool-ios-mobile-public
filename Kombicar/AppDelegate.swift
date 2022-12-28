@@ -1,12 +1,7 @@
-//
-//  ViewController.swift
-//  Kombicar
-//
-//
-//  Software Propiedad de Kombicar
-//
-
 import UIKit
+import FirebaseCore
+import FirebaseMessaging
+
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -15,8 +10,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        FirebaseApp.configure()
+        UNUserNotificationCenter.current().delegate = self
+        let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+        
+        UNUserNotificationCenter.current().requestAuthorization(
+          options: authOptions,
+          completionHandler: { _, _ in }
+        )
+
+        application.registerForRemoteNotifications()
+        
+        FirebaseMessaging.Messaging.messaging().delegate = self
+        
         return true
+    }
+    
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        let token = deviceToken.map {String (format: "%02.2hhx", $0)}.joined()
+//        print(token)
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
@@ -40,7 +52,62 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func applicationWillTerminate(_ application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     }
+    
+    
+    func application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any) -> Bool {
+        let url = url.valueOf("url")!
+        let preferences = UserDefaults.standard
+        preferences.setValue(url, forKey: "url")
+        preferences.synchronize()
+        print("Setted")
+        print(url)
+        
+//        let dataDict: [String: String] = ["url": url ?? ""]
+        return true
+        
+        }
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification,
+      withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        
+//      let userInfo = notification.request.content.userInfo
+        completionHandler([[.alert, .badge, .sound]])
+    }
 
 
 }
 
+extension AppDelegate: MessagingDelegate {
+    
+    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+//      print("Firebase registration token: \(String(describing: fcmToken))")
+
+
+        
+        //Saving fcmToken to pass to the url
+        let preferences = UserDefaults.standard
+        preferences.setValue(fcmToken, forKey: "token")
+        preferences.synchronize()
+        
+        let dataDict: [String: String] = ["token": fcmToken ?? ""]
+        
+      NotificationCenter.default.post(
+        name: Notification.Name("FCMToken"),
+        object: nil,
+        userInfo: dataDict
+      )
+      // TODO: If necessary send token to application server.
+      // Note: This callback is fired at each app startup and whenever a new token is generated.
+    }
+}
+
+
+extension URL {
+    func valueOf(_ queryParameterName: String) -> String? {
+        guard let url = URLComponents(string: self.absoluteString) else { return nil }
+        return url.queryItems?.first(where: { $0.name == queryParameterName })?.value
+    }
+}

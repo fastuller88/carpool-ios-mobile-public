@@ -2,6 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:/Users/crash/workspaces/carpool/carpool-webview-ios/Kombicar.xcodeproj">
+      location = "self:">
    </FileRef>
 </Workspace>
