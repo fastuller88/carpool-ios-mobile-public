@@ -14,6 +14,7 @@
 		575611E3206D1DC600F1548C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 575611E1206D1DC600F1548C /* LaunchScreen.storyboard */; };
 		596FC87429562C9E0067B6BB /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 596FC87329562C9E0067B6BB /* FirebaseMessaging */; };
 		596FC87629562F620067B6BB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 596FC87529562F620067B6BB /* GoogleService-Info.plist */; };
+		59EFC152295CBC70009B0F92 /* LinkViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59EFC151295CBC70009B0F92 /* LinkViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 		57AF8C0420822EF300BEBA14 /* es-419 */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
 		596FC87129562AFA0067B6BB /* Kombicar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kombicar.entitlements; sourceTree = "<group>"; };
 		596FC87529562F620067B6BB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		59EFC151295CBC70009B0F92 /* LinkViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,6 +71,7 @@
 				575611DF206D1DC600F1548C /* Assets.xcassets */,
 				575611E1206D1DC600F1548C /* LaunchScreen.storyboard */,
 				575611E4206D1DC600F1548C /* Info.plist */,
+				59EFC151295CBC70009B0F92 /* LinkViewController.swift */,
 			);
 			path = Kombicar;
 			sourceTree = "<group>";
@@ -156,6 +159,7 @@
 			files = (
 				575611DB206D1DC600F1548C /* ViewController.swift in Sources */,
 				575611D9206D1DC600F1548C /* AppDelegate.swift in Sources */,
+				59EFC152295CBC70009B0F92 /* LinkViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

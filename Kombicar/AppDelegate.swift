@@ -8,10 +8,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        
+        
+        
+        
         FirebaseApp.configure()
+        
         UNUserNotificationCenter.current().delegate = self
+        
         let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
         
         UNUserNotificationCenter.current().requestAuthorization(
@@ -22,6 +28,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         application.registerForRemoteNotifications()
         
         FirebaseMessaging.Messaging.messaging().delegate = self
+        
+        if let launchOptions = launchOptions,
+                   let userInfo =  launchOptions[.remoteNotification] as? [AnyHashable: Any] {
+                   //some code here and post when needed like below
+                   NotificationCenter.default.post(name: NSNotification.Name("your notification name"),  object: nil)
+               }
         
         return true
     }
@@ -53,16 +65,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     }
     
-    
     func application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any) -> Bool {
-        let url = url.valueOf("url")!
-        let preferences = UserDefaults.standard
-        preferences.setValue(url, forKey: "url")
-        preferences.synchronize()
-        print("Setted")
-        print(url)
         
-//        let dataDict: [String: String] = ["url": url ?? ""]
+        let url: String? = url.valueOf("url")
+        let preferences = UserDefaults.standard
+        
+        if(url != nil) {
+            preferences.setValue(url, forKey: "url")
+            preferences.synchronize()
+            (window?.rootViewController as? ViewController)?.loadUrl( url: url as! String )
+        }
+
         return true
         
         }
@@ -71,14 +84,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification,
-      withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        
-//      let userInfo = notification.request.content.userInfo
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([[.alert, .badge, .sound]])
     }
+    
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void){
 
-
+        NotificationCenter.default.post(
+            name: Notification.Name("pushReceiver"),
+            object: nil,
+            userInfo: response.notification.request.content.userInfo
+        )
+    }
 }
+
+
+
 
 extension AppDelegate: MessagingDelegate {
     
@@ -86,7 +107,6 @@ extension AppDelegate: MessagingDelegate {
 //      print("Firebase registration token: \(String(describing: fcmToken))")
 
 
-        
         //Saving fcmToken to pass to the url
         let preferences = UserDefaults.standard
         preferences.setValue(fcmToken, forKey: "token")
@@ -111,3 +131,4 @@ extension URL {
         return url.queryItems?.first(where: { $0.name == queryParameterName })?.value
     }
 }
+
