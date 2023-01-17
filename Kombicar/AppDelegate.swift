@@ -112,6 +112,9 @@ extension AppDelegate: MessagingDelegate {
         preferences.setValue(fcmToken, forKey: "token")
         preferences.synchronize()
         
+        print("token when is taken " +  fcmToken!)
+        
+        
         let dataDict: [String: String] = ["token": fcmToken ?? ""]
         
       NotificationCenter.default.post(
@@ -119,6 +122,11 @@ extension AppDelegate: MessagingDelegate {
         object: nil,
         userInfo: dataDict
       )
+        
+        var defualtUrl : String = "https://kombicar.com"
+        
+        (window?.rootViewController as? ViewController)?.loadUrl( url: defualtUrl as! String,  token: fcmToken as! String )
+        
       // TODO: If necessary send token to application server.
       // Note: This callback is fired at each app startup and whenever a new token is generated.
     }

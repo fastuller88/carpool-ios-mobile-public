@@ -20,6 +20,7 @@ class ViewController: UIViewController, WKNavigationDelegate {
         //Retrieving the fcmToken
         let prefs = UserDefaults.standard
         token = prefs.string(forKey: "token") ?? ""
+        print("token from userDefaults " + token )
 //        let url = prefs.string(forKey: "url") ?? ""
         
 
@@ -65,12 +66,33 @@ class ViewController: UIViewController, WKNavigationDelegate {
     }
     
     func loadUrl(url: String) {
-        let urlToLoad = url + "?device=ios&registrationToken="+token
         
-        print("Trying to open: \(String(describing: urlToLoad))")
-        
-        self.webView.load(URLRequest(url: URL(string: urlToLoad)!))
+        if(token == "") {
+            print("Not load url cause token is empty")
+        }else{
+            let urlToLoad = url + "?device=ios&registrationToken="+token
+            
+            print("Trying to open: \(String(describing: urlToLoad))")
+            
+            self.webView.load(URLRequest(url: URL(string: urlToLoad)!))
+        }
+
     }
 
+    func loadUrl(url: String, token: String) {
+        
+        if(token == "") {
+            print("Not load url cause token is empty")
+        }else{
+            let urlToLoad = url + "?device=ios&registrationToken="+token
+            
+            print("Trying to open: \(String(describing: urlToLoad))")
+            
+            self.webView.load(URLRequest(url: URL(string: urlToLoad)!))
+        }
+
+    }
+    
+    
 }
 
