@@ -1,6 +1,6 @@
-# Carpool iOS client
+# Carpool iOS Mobile
 
-This is the Kombicar iOS WebView client. It uses WKWebView to host the web product and Firebase Messaging for notification integration, including registration-token handoff and notification-related navigation.
+This is the Kombicar iOS mobile application. It uses WKWebView to host the web product and Firebase Messaging for notification integration, including registration-token handoff and notification-related navigation.
 
 ## Part of the Carpool product
 
